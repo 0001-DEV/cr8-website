@@ -86,6 +86,14 @@ export default function Header() {
             <Link to="/methodology" className="nav-link nav-link-3">Our Methodology</Link>
             <Link to="/about" className="nav-link nav-link-4">About</Link>
             <a href="https://wa.me/2347046367754" target="_blank" rel="noopener noreferrer" className="nav-link">Contact</a>
+            <a
+              href="https://partners.identifine.com.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="partner-btn"
+            >
+              Become a partner
+            </a>
           </nav>
           <button 
             className="menu-toggle" 
@@ -115,6 +123,15 @@ export default function Header() {
             </Link>
             <a href="https://wa.me/2347046367754" target="_blank" rel="noopener noreferrer" onClick={closeMobileMenu} className="mobile-nav-link link-5">
               <WrittenWord text="Contact" baseDelay={0.98} charInterval={0.035} />
+            </a>
+            <a
+              href="https://partners.identifine.com.ng/"
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMobileMenu}
+              className="mobile-partner-btn"
+            >
+              Become a partner
             </a>
           </nav>
           <div className="mobile-menu-footer">
