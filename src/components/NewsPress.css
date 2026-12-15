@@ -48,7 +48,7 @@
 
 .news-images-scroll {
   display: flex;
-  gap: 0;
+  gap: 1.25rem;
   width: max-content;
   animation: scroll-news 32s linear infinite;
 }
@@ -59,12 +59,44 @@
 
 .news-images-static {
   animation: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   width: 100%;
-  flex-wrap: wrap;
   gap: 1.5rem;
 }
 
-.news-image-link,
+.news-item {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: clamp(280px, 28vw, 398px);
+  align-items: stretch;
+  background-color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.news-images-static .news-item {
+  width: 100%;
+}
+
+.news-item-reverse {
+  justify-content: flex-start;
+}
+
+.news-image-link {
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: #111111;
+  flex-shrink: 0;
+}
+
 .news-title-link {
   text-decoration: none;
   color: inherit;
@@ -75,81 +107,36 @@
   color: #d4d4d4;
 }
 
-.news-image,
-.news-image-narrow,
-.news-image-tall,
-.news-image-wide {
-  width: 398px;
-  height: 595px;
-  object-fit: cover;
-  flex-shrink: 0;
+.news-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
   display: block;
+  transition: transform 0.4s ease;
 }
 
-.news-item {
-  display: flex;
-  flex-direction: column;
-  flex-shrink: 0;
-  width: 398px;
-  align-items: stretch;
-}
-
-.news-item-fixed,
-.news-item-reverse-wide,
-.news-item-reverse {
-  width: 398px;
-}
-
-.news-item-fixed .news-image,
-.news-item-fixed .news-image-tall,
-.news-item-fixed .news-image-wide,
-.news-item-fixed .news-image-narrow {
-  width: 398px;
-  height: 595px;
-  object-fit: cover;
-}
-
-.news-item-fixed .news-text,
-.news-item-reverse-wide .news-text {
-  width: 398px;
-  max-width: 398px;
-  box-sizing: border-box;
-}
-
-.news-item-reverse-wide .news-image-wide {
-  width: 398px;
-  height: 595px;
-}
-
-.news-item-reverse {
-  justify-content: flex-start;
-}
-
-.news-item-reverse .news-image,
-.news-item-reverse .news-image-tall,
-.news-item-reverse .news-image-wide,
-.news-item-reverse .news-image-narrow {
-  width: 398px;
-  height: 595px;
-  object-fit: cover;
-  flex: none;
+.news-item:hover .news-image {
+  transform: scale(1.03);
 }
 
 .news-text {
   background-color: #000000;
-  padding: 0.95rem 4.25rem 0.95rem 0.95rem;
-  width: 398px;
-  max-width: 398px;
-  flex-shrink: 0;
-  height: 118px;
+  padding: 1rem 4rem 1rem 1rem;
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
   min-height: 118px;
   box-sizing: border-box;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .news-title {
   color: #ffffff;
-  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-size: clamp(0.95rem, 1.15vw, 1.1rem);
   font-weight: 500;
   margin: 0 0 0.5rem 0;
   line-height: 1.35;
@@ -162,7 +149,7 @@
 
 .news-meta {
   color: #999999;
-  font-size: clamp(0.75rem, 1vw, 0.9rem);
+  font-size: clamp(0.75rem, 0.95vw, 0.88rem);
   margin: 0;
 }
 
@@ -216,37 +203,20 @@
     margin-left: 0;
   }
 
-  .news-item,
-  .news-item-fixed,
-  .news-item-reverse-wide,
-  .news-item-reverse {
-    width: clamp(260px, 75vw, 340px);
+  .news-images-scroll {
+    gap: 1rem;
   }
 
-  .news-image,
-  .news-image-narrow,
-  .news-image-tall,
-  .news-image-wide,
-  .news-item-fixed .news-image,
-  .news-item-fixed .news-image-tall,
-  .news-item-fixed .news-image-wide,
-  .news-item-fixed .news-image-narrow,
-  .news-item-reverse-wide .news-image-wide,
-  .news-item-reverse .news-image,
-  .news-item-reverse .news-image-tall,
-  .news-item-reverse .news-image-wide,
-  .news-item-reverse .news-image-narrow {
-    width: clamp(260px, 75vw, 340px);
-    height: clamp(360px, 95vw, 480px);
+  .news-item {
+    width: clamp(260px, 80vw, 340px);
   }
 
-  .news-text,
-  .news-item-fixed .news-text,
-  .news-item-reverse-wide .news-text {
-    width: clamp(260px, 75vw, 340px);
-    max-width: clamp(260px, 75vw, 340px);
-    padding: 0.75rem 3.5rem 0.75rem 0.75rem;
-    height: auto;
+  .news-images-static .news-item {
+    width: 100%;
+  }
+
+  .news-text {
+    padding: 0.85rem 3.5rem 0.85rem 0.85rem;
     min-height: 100px;
   }
 }

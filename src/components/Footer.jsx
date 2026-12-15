@@ -37,7 +37,6 @@ export default function Footer() {
                   <li><Link to="/methodology">Our methodology</Link></li>
                   <li><Link to="/about">About</Link></li>
                   <li><a href="https://wa.me/2347046367754" target="_blank" rel="noopener noreferrer">Contact</a></li>
-                  <li><a href="#why-we-exist">Why we exist</a></li>
                 </ul>
               </div>
             </div>

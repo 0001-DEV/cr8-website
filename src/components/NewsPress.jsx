@@ -32,12 +32,10 @@ export default function NewsPress() {
     ? [...posts, ...posts].map((post, idx) => ({
         ...post,
         _renderKey: `${post.id}-${idx}`,
-        reverse: idx % 2 === 1,
       }))
     : posts.map((post, idx) => ({
         ...post,
         _renderKey: `${post.id}-${idx}`,
-        reverse: idx % 2 === 1,
       }))
 
   return (
@@ -54,21 +52,16 @@ export default function NewsPress() {
         <div className="news-images-container">
           <div className={`news-images-scroll ${shouldScroll ? '' : 'news-images-static'}`}>
             {displayItems.map((item) => (
-              <article
-                key={item._renderKey}
-                className={`news-item ${item.reverse ? 'news-item-reverse' : ''}`}
-              >
-                {!item.reverse && (
-                  <Link to={`/news/${item.slug}`} className="news-image-link">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="news-image"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </Link>
-                )}
+              <article key={item._renderKey} className="news-item">
+                <Link to={`/news/${item.slug}`} className="news-image-link">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="news-image"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </Link>
                 <div className="news-text">
                   <Link to={`/news/${item.slug}`} className="news-title-link">
                     <p className="news-title">{item.title}</p>
@@ -93,17 +86,6 @@ export default function NewsPress() {
                     </svg>
                   </Link>
                 </div>
-                {item.reverse && (
-                  <Link to={`/news/${item.slug}`} className="news-image-link">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="news-image"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </Link>
-                )}
               </article>
             ))}
           </div>

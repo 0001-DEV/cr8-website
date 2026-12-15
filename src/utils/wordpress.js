@@ -116,9 +116,10 @@ export function normalizeWpPost(wpPost) {
 
   const embeddedMedia = wpPost?._embedded?.['wp:featuredmedia']?.[0]
   const featuredImage =
+    embeddedMedia?.source_url ||
+    embeddedMedia?.media_details?.sizes?.full?.source_url ||
     embeddedMedia?.media_details?.sizes?.large?.source_url ||
     embeddedMedia?.media_details?.sizes?.medium_large?.source_url ||
-    embeddedMedia?.source_url ||
     extractFirstImageFromHtml(contentHtml) ||
     '/assets/Natura Ad Campaign_Mobile Wallpaper.webp'
 
@@ -148,6 +149,7 @@ export async function fetchWpPosts({ perPage = 12, page = 1, signal } = {}) {
   const url = `${WP_API_BASE}/posts?_embed&per_page=${perPage}&page=${page}&status=publish`
   const response = await fetch(url, {
     signal,
+    cache: 'no-store',
     headers: { Accept: 'application/json' },
   })
 
@@ -185,6 +187,7 @@ export async function fetchWpPostBySlugOrId(slugOrId, { signal } = {}) {
 
   const response = await fetch(url, {
     signal,
+    cache: 'no-store',
     headers: { Accept: 'application/json' },
   })
 

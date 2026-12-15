@@ -147,6 +147,10 @@ function App() {
         <Route path="/blog/:slug" element={<NewsArticle />} />
         <Route path="/project/:id" element={<CaseStudy />} />
         <Route path="/case-study/:id" element={<CaseStudy />} />
+        {/* WordPress permalink support so "View Post" from wp-admin opens the article */}
+        <Route path="/:year/:month/:day/:slug" element={<NewsArticle />} />
+        <Route path="/:year/:month/:slug" element={<NewsArticle />} />
+        <Route path="/:slug" element={<NewsArticle />} />
       </Routes>
     </BrowserRouter>
   )
