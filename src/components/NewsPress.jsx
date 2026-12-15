@@ -1,117 +1,83 @@
 import './NewsPress.css'
+import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { fetchWpPosts, FALLBACK_POSTS } from '../utils/wordpress'
 
 export default function NewsPress() {
-  const items = [
-    {
-      id: 1,
-      image: '/assets/Natura Ad Campaign_Mobile Wallpaper.webp',
-      title: "Travel and tourism shouldn't be that serious.",
-      meta: '19 Jul, 2026 • 3 mins read',
-      reverse: false,
-      tall: false,
-      wide: false,
-      fixed: false
-    },
-    {
-      id: 2,
-      image: '/assets/Asset 1.webp',
-      title: 'Unblanding an archaic gym brand system.',
-      meta: '07 Jul, 2026 • 2 mins read',
-      reverse: true,
-      tall: true,
-      wide: false,
-      fixed: false
-    },
-    {
-      id: 3,
-      image: '/assets/NIGERIAN_BREWERIES_GOLD_AWARD_RENDER_5.webp',
-      title: 'How Xtreme Cr8tivity ended an era of boring, unintentional commemorative memorabilia.',
-      meta: '08 Jun, 2026 • 3 mins read',
-      reverse: false,
-      tall: false,
-      wide: false,
-      fixed: true
-    },
-    {
-      id: 4,
-      image: '/assets/RENDER 21.webp',
-      title: 'The necessity of digitalization and not just aesthetics.',
-      meta: '21 May, 2026 • 5 mins read',
-      reverse: true,
-      tall: true,
-      wide: true,
-      fixed: false,
-      reverseWide: true
-    },
-    {
-      id: 5,
-      image: '/assets/Natura Ad Campaign_Mobile Wallpaper.webp',
-      title: "Travel and tourism shouldn't be that serious.",
-      meta: '19 Jul, 2026 • 3 mins read',
-      reverse: false,
-      tall: false,
-      wide: false,
-      fixed: false
-    },
-    {
-      id: 6,
-      image: '/assets/Asset 1.webp',
-      title: 'Unblanding an archaic gym brand system.',
-      meta: '07 Jul, 2026 • 2 mins read',
-      reverse: true,
-      tall: true,
-      wide: false,
-      fixed: false
-    },
-    {
-      id: 7,
-      image: '/assets/NIGERIAN_BREWERIES_GOLD_AWARD_RENDER_5.webp',
-      title: 'How Xtreme Cr8tivity ended an era of boring, unintentional commemorative memorabilia.',
-      meta: '08 Jun, 2026 • 3 mins read',
-      reverse: false,
-      tall: false,
-      wide: false,
-      fixed: true
-    },
-    {
-      id: 8,
-      image: '/assets/RENDER 21.webp',
-      title: 'The necessity of digitalization and not just aesthetics.',
-      meta: '21 May, 2026 • 5 mins read',
-      reverse: true,
-      tall: true,
-      wide: true,
-      fixed: false,
-      reverseWide: true
-    }
-  ]
+  const [posts, setPosts] = useState(FALLBACK_POSTS)
+  const [isLoaded, setIsLoaded] = useState(false)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    fetchWpPosts({ perPage: 8, signal: controller.signal })
+      .then(({ posts: wpPosts }) => {
+        if (wpPosts.length > 0) {
+          setPosts(wpPosts)
+        }
+        setIsLoaded(true)
+      })
+      .catch((err) => {
+        if (err.name !== 'AbortError') {
+          setIsLoaded(true)
+        }
+      })
+
+    return () => controller.abort()
+  }, [])
+
+  // Repeat items for seamless infinite marquee when there are enough posts
+  const shouldScroll = posts.length >= 3
+  const displayItems = shouldScroll
+    ? [...posts, ...posts].map((post, idx) => ({
+        ...post,
+        _renderKey: `${post.id}-${idx}`,
+        reverse: idx % 2 === 1,
+      }))
+    : posts.map((post, idx) => ({
+        ...post,
+        _renderKey: `${post.id}-${idx}`,
+        reverse: idx % 2 === 1,
+      }))
 
   return (
-    <section className="news-press">
+    <section className="news-press" data-loaded={isLoaded ? 'true' : 'false'}>
       <div className="section-container">
-        <h2>News & Press</h2>
+        <div className="news-press-header">
+          <h2>News & Press</h2>
+          <Link to="/news" className="news-view-all">
+            View all
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
 
         <div className="news-images-container">
-          <div className="news-images-scroll">
-            {items.map((item) => (
-              <div
-                key={item.id}
-                className={`news-item ${item.reverse ? 'news-item-reverse' : ''} ${item.fixed ? 'news-item-fixed' : ''} ${item.reverseWide ? 'news-item-reverse-wide' : ''}`}
+          <div className={`news-images-scroll ${shouldScroll ? '' : 'news-images-static'}`}>
+            {displayItems.map((item) => (
+              <article
+                key={item._renderKey}
+                className={`news-item ${item.reverse ? 'news-item-reverse' : ''}`}
               >
                 {!item.reverse && (
-                  <img
-                    src={item.image}
-                    alt="News"
-                    className={`news-image ${item.tall ? 'news-image-tall' : ''} ${item.wide ? 'news-image-wide' : ''}`}
-                   loading="lazy" decoding="async"/>
+                  <Link to={`/news/${item.slug}`} className="news-image-link">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="news-image"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Link>
                 )}
                 <div className="news-text">
-                  <p className="news-title">{item.title}</p>
+                  <Link to={`/news/${item.slug}`} className="news-title-link">
+                    <p className="news-title">{item.title}</p>
+                  </Link>
                   <p className="news-meta">{item.meta}</p>
                   <Link
-                    to="/news"
+                    to={`/news/${item.slug}`}
                     className="news-arrow-link"
+                    aria-label={`Read ${item.title}`}
                   >
                     <svg
                       className="news-arrow"
@@ -128,13 +94,17 @@ export default function NewsPress() {
                   </Link>
                 </div>
                 {item.reverse && (
-                  <img
-                    src={item.image}
-                    alt="News"
-                    className={`news-image ${item.tall ? 'news-image-tall' : ''} ${item.wide ? 'news-image-wide' : ''}`}
-                   loading="lazy" decoding="async"/>
+                  <Link to={`/news/${item.slug}`} className="news-image-link">
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      className="news-image"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </Link>
                 )}
-              </div>
+              </article>
             ))}
           </div>
         </div>

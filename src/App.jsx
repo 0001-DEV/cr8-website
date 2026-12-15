@@ -18,6 +18,7 @@ import Services from './pages/Services'
 import Methodology from './pages/Methodology'
 import About from './pages/About'
 import Contact from './pages/Contact'
+import NewsList from './pages/NewsList'
 import NewsArticle from './pages/NewsArticle'
 import CaseStudy from './pages/CaseStudy'
 
@@ -140,7 +141,10 @@ function App() {
         <Route path="/methodology" element={<Methodology />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
-        <Route path="/news/:id" element={<NewsArticle />} />
+        <Route path="/news" element={<NewsList />} />
+        <Route path="/news/:slug" element={<NewsArticle />} />
+        <Route path="/blog" element={<NewsList />} />
+        <Route path="/blog/:slug" element={<NewsArticle />} />
         <Route path="/project/:id" element={<CaseStudy />} />
         <Route path="/case-study/:id" element={<CaseStudy />} />
       </Routes>
